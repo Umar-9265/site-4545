@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>LEPIM I VARIM · кофейня с характером</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --coffee-dark: #2C1B12;
+            --coffee-deep: #3F2A1F;
+            --coffee-mid: #6F4E37;
+            --coffee-light: #A67B5B;
+            --cream: #F9F1E8;
+            --cream-soft: #FDF8F3;
+            --beige: #E8D9CC;
+            --gold: #C9A87C;
+            --chocolate: #4A2C1A;
+            --shadow: 0 20px 30px -10px rgba(44, 27, 18, 0.12);
+            --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+            --border-radius: 24px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream-soft);
+            color: var(--coffee-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.8rem, 8vw, 5.5rem);
+            font-weight: 600;
+            color: var(--cream-soft);
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--coffee-dark);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: 1rem;
+            border-radius: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-weight: 500;
+            color: var(--coffee-light);
+            margin-bottom: 1rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(253, 248, 243, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            padding: 12px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cream-soft);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled .logo {
+            color: var(--coffee-dark);
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cream-soft);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .navbar.scrolled .nav-links a {
+            color: var(--coffee-dark);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .navbar.scrolled .nav-links a:hover {
+            color: var(--coffee-mid);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--cream-soft);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled .mobile-menu-btn {
+            color: var(--coffee-dark);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(44, 27, 18, 0.55), rgba(44, 27, 18, 0.65)), url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?q=80&w=2071&auto=format&fit=crop') center/cover no-repeat;
+            background-attachment: fixed;
+            padding: 0 20px;
+            isolation: isolate;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--beige);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .hero p {
+            color: var(--cream);
+            font-size: 1.2rem;
+            margin: 1.5rem 0 2.5rem;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 42px;
+            background: var(--gold);
+            color: var(--coffee-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            letter-spacing: 0.04em;
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--cream-soft);
+            color: var(--cream-soft);
+        }
+
+        .btn-outline:hover {
+            background: var(--cream-soft);
+            color: var(--coffee-dark);
+            border-color: var(--cream-soft);
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--coffee-deep);
+            font-weight: 300;
+        }
+
+        .about-highlights {
+            display: flex;
+            gap: 30px;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            color: var(--coffee-dark);
+        }
+
+        .highlight-item i {
+            color: var(--gold);
+            font-size: 1.6rem;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            transform: translateY(0);
+            height: 100%;
+            min-height: 400px;
+            background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop') center/cover no-repeat;
+            position: relative;
+        }
+
+        .about-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 40px -15px rgba(44, 27, 18, 0.25);
+        }
+
+        /* Menu */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .menu-tab {
+            background: transparent;
+            border: 1.5px solid var(--beige);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--coffee-deep);
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.02em;
+        }
+
+        .menu-tab:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .menu-tab.active {
+            background: var(--coffee-dark);
+            border-color: var(--coffee-dark);
+            color: var(--cream-soft);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 10px 25px -8px rgba(44, 27, 18, 0.08);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.7s ease forwards;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(232, 217, 204, 0.5);
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 30px 40px -15px rgba(44, 27, 18, 0.2);
+            border-color: var(--gold);
+        }
+
+        .menu-item-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-item:hover .menu-item-image {
+            transform: scale(1.05);
+        }
+
+        .menu-item-content {
+            padding: 22px 20px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--coffee-dark);
+            margin-bottom: 6px;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--coffee-light);
+            margin-bottom: 16px;
+            font-weight: 300;
+            flex: 1;
+        }
+
+        .menu-item-price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--coffee-mid);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: scale(0.95);
+            animation: fadeScale 0.8s ease forwards;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 30px 40px -12px rgba(44, 27, 18, 0.25);
+        }
+
+        /* Advantages */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 40px 24px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--beige);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .advantage-card i {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .advantage-card h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--coffee-dark);
+        }
+
+        .advantage-card p {
+            font-size: 0.9rem;
+            color: var(--coffee-light);
+            font-weight: 300;
+        }
+
+        /* Contacts */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: white;
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            align-items: center;
+        }
+
+        .contact-info-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+
+        .contact-info-item i {
+            font-size: 1.6rem;
+            color: var(--gold);
+            width: 30px;
+            margin-top: 4px;
+        }
+
+        .contact-info-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--coffee-dark);
+            margin-bottom: 4px;
+        }
+
+        .contact-info-item p, .contact-info-item a {
+            color: var(--coffee-light);
+            text-decoration: none;
+            font-weight: 300;
+            transition: var(--transition);
+        }
+
+        .contact-info-item a:hover {
+            color: var(--gold);
+        }
+
+        .map-wrapper {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 350px;
+            background: #eee;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: sepia(15%) saturate(90%);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--coffee-dark);
+            color: var(--cream);
+            padding: 60px 0 30px;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--cream-soft);
+        }
+
+        .footer p {
+            color: rgba(249, 241, 232, 0.6);
+            font-weight: 300;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            color: var(--cream);
+            background: rgba(255,255,255,0.08);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--coffee-dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(249, 241, 232, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 300;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(249, 241, 232, 0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile */
+        @media (max-width: 1024px) {
+            .about-grid { gap: 40px; }
+            .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .contacts-grid { padding: 30px; gap: 30px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--cream-soft);
+                width: 100%;
+                padding: 40px 20px;
+                gap: 25px;
+                transition: var(--transition);
+                box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+                border-radius: 0 0 30px 30px;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .nav-links a {
+                color: var(--coffee-dark) !important;
+                font-size: 1.2rem;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-image { min-height: 300px; }
+            .contacts-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+            .advantages-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .menu-tabs { gap: 8px; }
+            .menu-tab { padding: 10px 18px; font-size: 0.85rem; }
+            section { padding: 60px 0; }
+        }
+
+        @media (max-width: 480px) {
+            .advantages-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .contacts-grid { padding: 20px; }
+            .btn { padding: 14px 28px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="container nav-container">
+        <a href="#" class="logo">LEPIM <span>I</span> VARIM</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Меню">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-tagline">since 2018 · кофе и выпечка</div>
+        <h1>Искусство<br>кофе</h1>
+        <p>Где каждый глоток — маленькое путешествие. Авторские напитки, свежая выпечка и атмосфера, в которую хочется возвращаться.</p>
+        <a href="#menu" class="btn">Посмотреть меню</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+        <div class="section-subtitle reveal">наша философия</div>
+        <h2 class="reveal">Больше, чем кофейня</h2>
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>LEPIM I VARIM — это место, где время замедляется. Мы обжариваем зёрна небольшими партиями, печём круассаны каждое утро и вручную готовим сиропы для авторских напитков. Никаких компромиссов — только чистое удовольствие.</p>
+                <p>Наш интерьер — тёплый минимализм с нотами средиземноморского уюта. Приходите за идеальным эспрессо, оставайтесь за разговором и десертом.</p>
+                <div class="about-highlights">
+                    <div class="highlight-item"><i class="fas fa-seedling"></i> Specialty-зерно</div>
+                    <div class="highlight-item"><i class="fas fa-bread-slice"></i> Свежая выпечка</div>
+                    <div class="highlight-item"><i class="fas fa-mug-hot"></i> Ручной залив</div>
+                </div>
+            </div>
+            <div class="about-image reveal"></div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+    <div class="container">
+        <div class="section-subtitle reveal">попробуйте</div>
+        <h2 class="reveal">Наше меню</h2>
+        <div class="menu-tabs reveal" id="menuTabs">
+            <button class="menu-tab active" data-category="coffee">Кофе</button>
+            <button class="menu-tab" data-category="tea">Чай</button>
+            <button class="menu-tab" data-category="signature">Авторские</button>
+            <button class="menu-tab" data-category="desserts">Десерты</button>
+            <button class="menu-tab" data-category="bakery">Выпечка</button>
+            <button class="menu-tab" data-category="icecream">Мороженое</button>
+        </div>
+        <div class="menu-grid" id="menuGrid">
+            <!-- filled by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+    <div class="container">
+        <div class="section-subtitle reveal">атмосфера</div>
+        <h2 class="reveal">Галерея</h2>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- filled by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+    <div class="container">
+        <div class="section-subtitle reveal">почему мы</div>
+        <h2 class="reveal">Преимущества</h2>
+        <div class="advantages-grid">
+            <div class="advantage-card reveal"><i class="fas fa-seedling"></i><h3>Качество зёрен</h3><p>Прямые контракты с фермерскими хозяйствами, обжарка на месте.</p></div>
+            <div class="advantage-card reveal"><i class="fas fa-birthday-cake"></i><h3>Свежая выпечка</h3><p>Круассаны и десерты готовим каждое утро без полуфабрикатов.</p></div>
+            <div class="advantage-card reveal"><i class="fas fa-couch"></i><h3>Уютная атмосфера</h3><p>Тёплый свет, мягкие кресла и музыка, которую хочется слушать.</p></div>
+            <div class="advantage-card reveal"><i class="fas fa-heart"></i><h3>Забота о госте</h3><p>Помним ваши предпочтения и всегда рады предложить что-то новое.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+    <div class="container">
+        <div class="section-subtitle reveal">где нас найти</div>
+        <h2 class="reveal">Контакты</h2>
+        <div class="contacts-grid reveal">
+            <div>
+                <div class="contact-info-item"><i class="fas fa-location-dot"></i><div><h4>Адрес</h4><p>Москва, ул. Пятницкая, 25с1</p></div></div>
+                <div class="contact-info-item"><i class="fas fa-phone"></i><div><h4>Телефон</h4><a href="tel:+74951234567">+7 (495) 123-45-67</a></div></div>
+                <div class="contact-info-item"><i class="fas fa-clock"></i><div><h4>Режим работы</h4><p>Пн–Вс: 08:00 – 22:00</p></div></div>
+                <div class="contact-info-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><a href="mailto:hello@lepimivarim.ru">hello@lepimivarim.ru</a></div></div>
+            </div>
+            <div class="map-wrapper">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=37.629445%2C55.738873&z=16&pt=37.629445,55.738873,pm2rdm" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4>LEPIM I VARIM</h4>
+                <p>Кофейня с характером. Готовим с любовью, обжариваем с умом, принимаем как дома.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="VK"><i class="fab fa-vk"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Меню</h4>
+                <ul class="footer-links">
+                    <li><a href="#menu">Кофе</a></li>
+                    <li><a href="#menu">Десерты</a></li>
+                    <li><a href="#menu">Выпечка</a></li>
+                    <li><a href="#menu">Авторские напитки</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+                    <li><a href="mailto:hello@lepimivarim.ru">hello@lepimivarim.ru</a></li>
+                    <li>Москва, ул. Пятницкая, 25с1</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">© 2025 LEPIM I VARIM. Все права защищены.</div>
+    </div>
+</footer>
+
+<script>
+    // ---------- MENU DATA ----------
+    const menuData = {
+        coffee: [
+            { title: 'Эспрессо', desc: 'Плотный, с нотами горького шоколада и карамели', price: '220 ₽', img: 'https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?q=80&w=2070&auto=format&fit=crop' },
+            { title: 'Капучино', desc: 'Бархатная молочная пенка, классика в лучшем виде', price: '280 ₽', img: 'https://images.unsplash.com/photo-1534778101976-62847782c213?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Флэт уайт', desc: 'Двойной эспрессо и микропенка, насыщенный вкус', price: '310 ₽', img: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Латте', desc: 'Мягкий, сливочный, с лёгкой сладостью', price: '290 ₽', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=2069&auto=format&fit=crop' },
+            { title: 'Раф ванильный', desc: 'Сливки, ваниль и эспрессо — нежный и обволакивающий', price: '340 ₽', img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Американо', desc: 'Чистый вкус спешелти-зерна с ягодной кислинкой', price: '240 ₽', img: 'https://images.unsplash.com/photo-1551030173-122aabc4489c?q=80&w=1974&auto=format&fit=crop' }
+        ],
+        tea: [
+            { title: 'Сенча', desc: 'Зелёный чай с морскими нотами и сладким послевкусием', price: '250 ₽', img: 'https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?q=80&w=2070&auto=format&fit=crop' },
+            { title: 'Эрл Грей', desc: 'Чёрный чай с бергамотом, цитрусовой цедрой', price: '250 ₽', img: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=1975&auto=format&fit=crop' },
+            { title: 'Облепиховый', desc: 'Согревающий с облепихой, мёдом и апельсином', price: '320 ₽', img: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=2070&auto=format&fit=crop' },
+            { title: 'Молочный улун', desc: 'Сливочный, цветочный, с долгим сладким финишем', price: '280 ₽', img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?q=80&w=1974&auto=format&fit=crop' }
+        ],
+        signature: [
+            { title: 'Мокка', desc: 'Эспрессо, шоколад, молоко и щепотка кайенского перца', price: '360 ₽', img: 'https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Лавандовый раф', desc: 'Сироп лаванды, сливки и эспрессо — цветочный и нежный', price: '380 ₽', img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?q=80&w=2070&auto=format&fit=crop' },
+            { title: 'Айс-матча', desc: 'Матча, кокосовое молоко, лёд и немного ванили', price: '370 ₽', img: 'https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Цитрусовый эспрессо-тоник', desc: 'Освежающий тоник, апельсин и ристретто', price: '350 ₽', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?q=80&w=2070&auto=format&fit=crop' }
+        ],
+        desserts: [
+            { title: 'Тирамису', desc: 'Классический итальянский десерт с маскарпоне и савоярди', price: '420 ₽', img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Чизкейк Нью-Йорк', desc: 'Плотный, сливочный, с ягодным соусом', price: '380 ₽', img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=2070&auto=format&fit=crop' },
+            { title: 'Брауни', desc: 'Влажный шоколадный брауни с грецким орехом', price: '320 ₽', img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Павлова', desc: 'Хрустящая меренга, крем и свежие ягоды', price: '390 ₽', img: 'https://images.unsplash.com/photo-1541435415-9b8e5f2f1d6a?q=80&w=2070&auto=format&fit=crop' }
+        ],
+        bakery: [
+            { title: 'Круассан классический', desc: 'Слоёный, с хрустящей корочкой и нежным маслом', price: '240 ₽', img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=2026&auto=format&fit=crop' },
+            { title: 'Круассан с миндалём', desc: 'С миндальным кремом и лепестками миндаля', price: '290 ₽', img: 'https://images.unsplash.com/photo-1530610476181-d83430b64dcd?q=80&w=2035&auto=format&fit=crop' },
+            { title: 'Синнабон', desc: 'Мягкая булочка с корицей и сливочной глазурью', price: '270 ₽', img: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Киш с лососем', desc: 'Песочная основа, сливочный крем, лосось и шпинат', price: '340 ₽', img: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1981&auto=format&fit=crop' }
+        ],
+        icecream: [
+            { title: 'Джелато фисташка', desc: 'Итальянское мороженое с настоящей сицилийской фисташкой', price: '310 ₽', img: 'https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?q=80&w=1974&auto=format&fit=crop' },
+            { title: 'Сорбет манго-маракуйя', desc: 'Яркий, тропический, без молока', price: '280 ₽', img: 'https://images.unsplash.com/photo-1501443762994-82bd5dace89a?q=80&w=2070&auto=format&fit=crop' },
+            { title: 'Мороженое с солёной карамелью', desc: 'Сливочное мороженое и домашняя карамель с солью', price: '320 ₽', img: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=2070&auto=format&fit=crop' }
+        ]
+    };
+
+    // ---------- RENDER MENU ----------
+    const menuGrid = document.getElementById('menuGrid');
+    const menuTabs = document.querySelectorAll('.menu-tab');
+
+    function renderMenu(category) {
+        menuGrid.innerHTML = '';
+        menuData[category].forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'menu-item';
+            card.style.animationDelay = `${index * 0.08}s`;
+            card.innerHTML = `
+                <div class="menu-item-image" style="background-image: url('${item.img}');"></div>
+                <div class="menu-item-content">
+                    <div class="menu-item-title">${item.title}</div>
+                    <div class="menu-item-desc">${item.desc}</div>
+                    <div class="menu-item-price">${item.price}</div>
+                </div>
+            `;
+            menuGrid.appendChild(card);
+        });
+    }
+
+    // initial render
+    renderMenu('coffee');
+
+    // tab switching
+    menuTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            menuTabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const category = tab.dataset.category;
+            renderMenu(category);
+        });
+    });
+
+    // ---------- GALLERY ----------
+    const galleryImages = [
+        'https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2047&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=2070&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1974&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2070&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=2070&auto=format&fit=crop',
+        'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?q=80&w=1974&auto=format&fit=crop'
+    ];
+
+    const galleryGrid = document.getElementById('galleryGrid');
+    galleryImages.forEach((img, i) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.style.backgroundImage = `url('${img}')`;
+        div.style.animationDelay = `${i * 0.1}s`;
+        galleryGrid.appendChild(div);
+    });
+
+    // ---------- SCROLL REVEAL ----------
+    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // ---------- NAVBAR SCROLL ----------
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // ---------- MOBILE MENU ----------
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        const icon = mobileBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            const icon = mobileBtn.querySelector('i');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-times');
+        });
+    });
+</script>
+</body>
+</html>
